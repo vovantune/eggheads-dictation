@@ -28,7 +28,10 @@ test("agent loop defines modes, stop rules and effect proofs", () => {
     "Лимит — 5 полных проходов QA",
     "Перепроверки входят в свой проход",
     "**Финальный QA.**",
-    "финальный — самая сильная доступная",
+    "финальный QA и `plan review` сдаваемого пользователю плана — самая сильная доступная",
+    "Обязательный `plan review` до старта реализации",
+    "Фильтр реалистичности и соразмерности серьёзности",
+    "`Learn & Docs Sync` до финального QA",
     "новый чат и сжатие контекста его не обнуляют",
     "Та же находка или тот же механизм вернулись",
     "После 10 проходов нужен другой подход",
@@ -52,9 +55,14 @@ test("agent loop defines modes, stop rules and effect proofs", () => {
 });
 
 test("workflow documents are routed from the rules file", () => {
-  const rules = read("CLAUDE.md");
+  const rules = read("AGENTS.md");
 
-  for (const document of ["docs/agent-loop.md", "docs/agent-planning-loop.md"]) {
+  for (const document of [
+    "docs/agent-loop.md",
+    "docs/agent-planning-loop.md",
+    "docs/rules/docs-hygiene.md",
+    "docs/rules/git-and-pr.md",
+  ]) {
     assert.ok(rules.includes(`\`${document}\``), document);
     assert.ok(exists(document), document);
   }
@@ -82,8 +90,12 @@ test("QA reviewer prompt is a full markdown review under this repository's rules
 
   assert.ok(reviewer.includes("`docs/agent-loop.md`"));
   assert.ok(reviewer.includes("fresh independent review from the original task"));
+  assert.ok(reviewer.includes("plan review:"));
+  assert.ok(reviewer.includes("## Realism and proportionality filter"));
   assert.ok(reviewer.includes("## Knowledge capture in final QA"));
-  assert.ok(reviewer.includes("`CLAUDE.md`"));
+  assert.ok(reviewer.includes("incremental documentation recovery"));
+  assert.ok(reviewer.includes("`AGENTS.md`"));
+  assert.ok(reviewer.includes("`docs/rules/docs-hygiene.md`"));
   assert.ok(!reviewer.includes("schema"));
 });
 
@@ -187,7 +199,7 @@ test("no tracked reference to removed loop paths", () => {
       "(?:decision|loop-state|qa-result)\\.schema\\.json",
     ].join("|")
   );
-  const files = ["CLAUDE.md", "README.md", "package.json", ".ai-loop", ".github", "docs", "test"]
+  const files = ["AGENTS.md", "README.md", "package.json", ".ai-loop", ".github", "docs", "test"]
     .flatMap(walk)
     .filter((file) => /\.(?:json|md|mdc|mjs|js|yml)$/.test(file));
 
@@ -216,7 +228,7 @@ test("no rule keeps the retired QA model", () => {
       "таблиц[аыe] " + "`critical`",
     ].join("|")
   );
-  const files = ["CLAUDE.md", ".ai-loop", ".github", "docs"]
+  const files = ["AGENTS.md", ".ai-loop", ".github", "docs"]
     .flatMap(walk)
     .filter((file) => /\.(?:json|md|mdc|yml)$/.test(file));
 
