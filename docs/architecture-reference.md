@@ -597,4 +597,3 @@ A dedicated global hotkey that starts a dictation whose transcript is sent strai
 - Requires the dictation agent to be enabled (Settings → AI Models) for the agent route to apply
 
 **Tests**: `test/helpers/dictationRouting.test.js` (run with `node --test`)
-
