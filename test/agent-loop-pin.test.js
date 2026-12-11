@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 // docs/agent-loop.md is byte-identical across repositories: change it everywhere and update this hash.
-const AGENT_LOOP_SHA256 = "a50de67cb49c75b55116e3b60ebf53cad986746b61fbe68e2b8bdd1b5151837f";
+const AGENT_LOOP_SHA256 = "73a2dce1983584d3190cbf87767b484e54fb56094e0fc6d9c83583f57311226c";
 
 test("agent loop keeps the shared version", () => {
   const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "docs/agent-loop.md"))).digest("hex");

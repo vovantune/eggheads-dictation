@@ -8,7 +8,7 @@
 
 Full Planning Loop выполняется только при доступных независимых agents/subagents/agent threads. Если агент не может запустить независимых агентов, он обязан остановиться и сообщить пользователю, что full loop выполнить нельзя. Последовательное исполнение ролей одним агентом не является допустимым full loop и не должно маскироваться под независимое ревью.
 
-Этот файл сохраняет project-specific OpenWhispr DoD; локальные integration boundaries определяются `CLAUDE.md`.
+Этот файл сохраняет project-specific OpenWhispr DoD; локальные integration boundaries определяются `AGENTS.md`.
 
 Чатовая история не является source of truth: долговременные решения, JSON-результаты и approved plan сохраняются в `.ai-loop/runs/<planning-run-id>/` и `plans/<task-slug>.md`. Прямая просьба пользователя сохранить рабочий план в `plans/` этот протокол не запускает: такой файл не становится approved plan и не создаёт `.ai-loop/runs`.
 
